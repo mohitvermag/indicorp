@@ -1,11 +1,11 @@
 # Tools Issue Management System
 
-MERN-style project (React + Node/Express) built for the IndiCorp IT Solutions
-technical assessment — using **MySQL** (Aiven) as the database via Sequelize ORM.
+React + Node/Express project built for the IndiCorp IT Solutions technical assessment, using MySQL on Aiven with plain mysql2 SQL queries.
 
 ## Tech Stack
 - Frontend: React, React Router, Axios
-- Backend: Node.js, Express, MySQL (Sequelize ORM), JWT, Multer, bcryptjs
+- Backend: Node.js, Express, MySQL, JWT, Multer, bcryptjs
+- Database access: mysql2/promise with parameterized SQL queries
 
 ## Features Implemented
 1. Mechanic Registration + Login (Name, Email, Mobile, Password, Picture, Level)
@@ -19,73 +19,73 @@ technical assessment — using **MySQL** (Aiven) as the database via Sequelize O
 
 ## Database Setup (Aiven MySQL)
 
-You already have a MySQL service running on Aiven. You just need the password:
+Use the Aiven MySQL connection details in `backend/.env`:
 
-1. Open your Aiven console -> `mysql-237005e` service -> Overview tab
-2. Under "Connection information", click on the password field to reveal it
-3. Copy: Host, Port, User (avnadmin), Password, Database name (defaultdb)
+```env
+DB_HOST=mysql-237005e-mohit.g.aivencloud.com
+DB_PORT=16524
+DB_USER=avnadmin
+DB_PASSWORD=your_password
+DB_NAME=defaultdb
+JWT_SECRET=supersecretkey123
+PORT=5000
+ADMIN_EMAIL=admin@test.com
+ADMIN_PASSWORD=Admin@123
+```
 
-You do NOT need to create any tables manually — the app creates them
-automatically on first run (see `sequelize.sync()` in `server.js`).
+Tables are created automatically on backend startup using `CREATE TABLE IF NOT EXISTS` queries in `backend/config/db.js`.
 
 ## Setup Instructions
 
-### 1. Backend
-```
+### Backend
+```bash
 cd backend
 npm install
-cp .env.example .env
-```
-Now open `.env` and paste your actual Aiven password into `DB_PASSWORD`.
-The other values (host, port, user, database name) are already filled in
-based on your Aiven service.
-
-```
 npm start
 ```
-You should see:
-```
+
+Expected output:
+```text
 MySQL connected successfully
 Database tables synced
 Server running on port 5000
 ```
-If you see a connection error, double check the password and that your
-Aiven service status is "Running".
 
-### 2. Frontend
-```
+### Frontend
+```bash
 cd frontend
 npm install
-npm start
+npm run dev
 ```
-Frontend runs on http://localhost:3000 (no changes needed here — it only
-talks to the backend over REST API).
 
-### 3. Flow to Demo
-1. Go to /register -> register a mechanic (try password like `Pass@123`)
-2. Login as mechanic at /login
-3. Open a new browser tab -> /admin-login -> login as admin
-   (default: admin@toolsissue.com / Admin@123, editable in backend/.env)
-4. In Admin Dashboard, add a few tools with images
-5. Switch to mechanic tab -> Available Tools -> click Issue
-6. Check "My Issued Tools" -> click Return
-7. Check Issue Register from Admin Dashboard to see full history
+Frontend runs on http://localhost:3000 and backend runs on http://localhost:5000.
 
-## Database Tables (auto-created)
-- `mechanics` — id, name, email, mobile, password (hashed), level, picture
-- `tools` — id, name, category, image, inventoryNumber, totalQuantity, availableQuantity
-- `issue_records` — id, toolId (FK), mechanicId (FK), quantityIssued, issueDate, returnDate, status
+## Demo Flow
+1. Go to `/register` and register a mechanic. Example password: `Pass@123`.
+2. Login as mechanic at `/login`.
+3. Open `/admin-login` and login as admin: `admin@test.com` / `Admin@123`.
+4. Add tools from Admin Dashboard with image, inventory number, and quantity.
+5. Mechanic opens Available Tools and clicks Issue.
+6. Mechanic checks My Issued Tools and clicks Return.
+7. Admin checks Issue Register to see the full history.
 
-## Notes for Interviewer's Live Changes
-- Models: `backend/models/` (Mechanic.js, Tool.js, IssueRecord.js, index.js for associations)
-- Routes: `backend/routes/` (authRoutes, toolRoutes, issueRoutes)
-- DB connection: `backend/config/db.js` (Sequelize + SSL config for Aiven)
-- Validation logic: `backend/routes/authRoutes.js` (register route)
-- Frontend forms: `frontend/src/components/`
-- Styling: `frontend/src/App.css`
+## Database Tables
+- `mechanics`: id, name, email, mobile, password, level, picture, createdAt, updatedAt
+- `tools`: id, name, category, image, inventoryNumber, totalQuantity, availableQuantity, createdAt, updatedAt
+- `issue_records`: id, toolId, mechanicId, quantityIssued, issueDate, returnDate, status, purpose, createdAt, updatedAt
 
-If asked to add a new field (e.g. "add a warranty date to tools"):
-1. Add the column in `models/Tool.js`
-2. Accept it in the POST route in `routes/toolRoutes.js`
-3. Add the input field in `frontend/src/components/AddTool.js`
-4. Display it in `frontend/src/components/ToolList.js`
+## Useful Files
+- DB connection and table creation: `backend/config/db.js`
+- Auth routes: `backend/routes/authRoutes.js`
+- Tool routes: `backend/routes/toolRoutes.js`
+- Issue/return routes: `backend/routes/issueRoutes.js`
+- Table data routes: `backend/routes/tableRoutes.js`
+- Frontend components: `frontend/src/components/`
+- API base config: `frontend/src/api/axios.js`
+
+## Live Change Pattern
+If asked to add a new field, update:
+1. `CREATE TABLE` SQL in `backend/config/db.js` for fresh databases.
+2. Existing Aiven table with `ALTER TABLE` if the table already exists.
+3. Insert/update/select queries in the relevant backend route.
+4. Frontend form and display component.

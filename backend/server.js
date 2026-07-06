@@ -2,8 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
-const { sequelize, connectDB } = require('./config/db');
-require('./models'); // registers models + associations
+const { connectDB } = require('./config/db');
 
 const authRoutes = require('./routes/authRoutes');
 const toolRoutes = require('./routes/toolRoutes');
@@ -33,12 +32,22 @@ const PORT = process.env.PORT || 5000;
 
 const start = async () => {
   await connectDB();
-  // Creates tables automatically if they don't exist yet (fine for this test project)
-  await sequelize.sync();
-  console.log('Database tables synced');
-  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+  const server = app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+  server.on('error', (error) => {
+    if (error.code === 'EADDRINUSE') {
+      console.error(`Port ${PORT} is already in use.`);
+      console.error('Stop the existing process or set a different PORT in .env.');
+      console.error(`On Windows, run: netstat -ano -p tcp | findstr :${PORT}`);
+      process.exit(1);
+    }
+
+    console.error('Failed to start server:', error);
+    process.exit(1);
+  });
 };
 
 start();
+
 
 
