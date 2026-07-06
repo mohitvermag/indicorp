@@ -1,0 +1,85 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f4f6f9;
+  color: #222;
+}
+.navbar {
+  background: #1f3a5f;
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-brand { font-weight: 600; font-size: 18px; }
+.nav-links a, .nav-links button {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+.container { padding: 24px; max-width: 1000px; margin: 0 auto; }
+.form-container {
+  background: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  max-width: 450px;
+  margin: 20px auto;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+.form-container h2, .form-container h3 { margin-top: 0; }
+.form-container label { display: block; margin-top: 12px; margin-bottom: 4px; font-weight: 500; }
+.form-container input, .form-container select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.form-container button {
+  margin-top: 18px;
+  padding: 10px 16px;
+  background: #1f3a5f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.form-container button:hover { background: #16283f; }
+.error { color: #c0392b; font-size: 13px; margin: 4px 0; }
+.success { color: #27ae60; font-size: 13px; margin: 4px 0; }
+.dashboard { background: #fff; padding: 24px; border-radius: 8px; }
+.tabs { margin-bottom: 20px; }
+.tabs button {
+  padding: 8px 16px;
+  margin-right: 10px;
+  border: 1px solid #1f3a5f;
+  background: #fff;
+  color: #1f3a5f;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.tabs button.active { background: #1f3a5f; color: #fff; }
+.tool-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.tool-table th, .tool-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+  font-size: 14px;
+}
+.tool-table th { background: #f0f2f5; }
+.tool-table button {
+  padding: 6px 12px;
+  background: #1f3a5f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.tool-table button:disabled { background: #aaa; cursor: not-allowed; }
