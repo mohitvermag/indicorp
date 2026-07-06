@@ -34,7 +34,7 @@ export default function IssueRegister() {
         </thead>
         <tbody>
           {records.map((r) => (
-            <tr key={r._id}>
+            <tr key={r.id}>
               <td>{r.tool?.name} ({r.tool?.inventoryNumber})</td>
               <td>{r.mechanic?.name} - {r.mechanic?.level}</td>
               <td>{r.quantityIssued}</td>
@@ -53,3 +53,4 @@ export default function IssueRegister() {
     </div>
   );
 }
+

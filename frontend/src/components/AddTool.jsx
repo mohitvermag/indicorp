@@ -59,7 +59,7 @@ export default function AddTool({ onToolAdded }) {
         />
 
         <label>Tool Image</label>
-        <input type="file" accept="image/*" onChange={(e) => setImage(e.target.files[0])} />
+        <input type="file" accept="image/*" onChange={(e) => setImage(e.target.files[0])} required />
 
         {error && <p className="error">{error}</p>}
         {success && <p className="success">{success}</p>}
@@ -68,3 +68,4 @@ export default function AddTool({ onToolAdded }) {
     </div>
   );
 }
+

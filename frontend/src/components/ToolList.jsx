@@ -13,7 +13,7 @@ export default function ToolList({ tools, showIssueButton, onIssue }) {
       </thead>
       <tbody>
         {tools.map((tool) => (
-          <tr key={tool._id}>
+          <tr key={tool.id}>
             <td>
               {tool.image ? (
                 <img
@@ -47,3 +47,4 @@ export default function ToolList({ tools, showIssueButton, onIssue }) {
     </table>
   );
 }
+

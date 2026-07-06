@@ -1,6 +1,6 @@
 const express = require('express');
 const { Tool, Mechanic, IssueRecord } = require('../models');
-const { protect, mechanicOnly } = require('../middleware/auth');
+const { protect, mechanicOnly, adminOnly } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -77,7 +77,7 @@ router.get('/my', protect, mechanicOnly, async (req, res) => {
 
 // @route  GET /api/issues/register
 // @desc   Full issue register (all records)
-router.get('/register', protect, async (req, res) => {
+router.get('/register', protect, adminOnly, async (req, res) => {
   try {
     const records = await IssueRecord.findAll({
       include: [
@@ -93,3 +93,4 @@ router.get('/register', protect, async (req, res) => {
 });
 
 module.exports = router;
+

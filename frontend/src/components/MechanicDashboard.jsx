@@ -27,7 +27,7 @@ export default function MechanicDashboard() {
 
   const handleIssue = async (tool) => {
     try {
-      await API.post('/issues/issue', { toolId: tool._id, quantity: 1 });
+      await API.post('/issues/issue', { toolId: tool.id, quantity: 1 });
       setMessage(`${tool.name} issued successfully`);
       fetchTools();
       fetchMyIssues();
@@ -76,14 +76,14 @@ export default function MechanicDashboard() {
           </thead>
           <tbody>
             {myIssues.map((r) => (
-              <tr key={r._id}>
+              <tr key={r.id}>
                 <td>{r.tool?.name} ({r.tool?.inventoryNumber})</td>
                 <td>{r.quantityIssued}</td>
                 <td>{new Date(r.issueDate).toLocaleString()}</td>
                 <td>{r.status}</td>
                 <td>
                   {r.status === 'Issued' && (
-                    <button onClick={() => handleReturn(r._id)}>Return</button>
+                    <button onClick={() => handleReturn(r.id)}>Return</button>
                   )}
                 </td>
               </tr>
@@ -99,3 +99,4 @@ export default function MechanicDashboard() {
     </div>
   );
 }
+
